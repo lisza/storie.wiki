@@ -7,7 +7,8 @@ Do I want an email for users?
 | column name       | data type     | details  |
 | ------------------|---------------| ---------|
 | `id`              | integer       | not null, primary key
-| `username`        | string        | not null, indexed
+| `username`        | string        | not null, indexed, unique
+| `email`           | string        | not null, indexed, unique
 | `biography`       | text          |
 | `image_url`       | string        |
 | `password_digest` | string        | not null
@@ -15,6 +16,7 @@ Do I want an email for users?
 | `created_at`      | datetime      | not null
 | `updated_at`      | datetime      | not null
 
+- indexed on `[:username, :email, :sesssion_token]`
 - has_many :authored_stories
 - has_many :authored_comments
 - has_many :liked_stories
@@ -29,10 +31,12 @@ Do I want an email for users?
 | `id`          | integer       | not null, primary key
 | `title`       | string        | not null
 | `body`        | text          | not null
-| `author_id`   | integer       | not null, indexed
+| `author_id`   | integer       | not null, indexed, foreign key
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
+- `author_id` references `users`
+- index on `[:author_id]`
 - has_many :comments
 - has_many :likes
 - belongs_to :author
@@ -43,11 +47,14 @@ Do I want an email for users?
 | ------------- |---------------| ---------|
 | `id`          | integer       | not null, primary key
 | `body`        | text          | not null
-| `story_id`    | integer       | not null, indexed
-| `author_id`   | integer       | not null, indexed
+| `story_id`    | integer       | not null, indexed, foreign key
+| `author_id`   | integer       | not null, indexed, foreign key
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
+- `story_id` references `stories`
+- `author_id` references `users`
+- index on `[:story_id, :author_id]`
 - belongs_to :story
 - belongs_to :author
 
@@ -56,11 +63,14 @@ Do I want an email for users?
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
 | `id`          | integer       | not null, primary key
-| `story_id`    | integer       | not null, indexed
-| `author_id`   | integer       | not null, indexed
+| `story_id`    | integer       | not null, indexed, foreign key
+| `user_id`     | integer       | not null, indexed, foreign key
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
+- `story_id` references `stories`
+- `user_id` references `users`
+- indexed on `[:story_id, :user_id]`
 - belongs_to :story
 - belongs_to :author
 
@@ -69,7 +79,10 @@ Do I want an email for users?
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
 | `id`          | integer       | not null, primary key
-| `follower_id` | integer       | not null, indexed
-| `following_id`| integer       | not null, indexed
+| `follower_id` | integer       | not null, indexed, foreign key
+| `following_id`| integer       | not null, indexed, foreign key
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
+
+- `follower_id` and `following_id` reference `users`
+- indexed on `[:follower_id, :following_id]`
