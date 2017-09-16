@@ -33,3 +33,15 @@ Note: Both actions render `views/api/stories/show.json.jbuilder` so we don't nee
 Note: Both actions render `views/api/users/show.json.jbuilder` so we don't need `GET` methods for `follows#index` or `follows#show`
 
 Question: We don't need to provide an :id to the destroy action? Are we gonna look it up by current_user and shown user?
+
+***
+## Frontend Routes
+- `/login` and `/signup`
+- `/feed` - Homepage, main story feed
+- `/users/:userId` - Author profile with feed of only that author's stories
+- `/users/:userId/edit` - Edit author profile
+- `/stories/new` - Create new story
+- `/stories/:storyId` - Show single story
+- `/stories/:storyId/:edit` - Edit story
+- `/comments/new` - Add a comment
+- `/comments` - Show all comments for a story
