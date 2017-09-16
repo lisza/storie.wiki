@@ -2,27 +2,27 @@
 
 Do I want an email for users?
 
-`users`
+## `users`
 
 | column name       | data type     | details  |
 | ------------------|---------------| ---------|
 | `id`              | integer       | not null, primary key
 | `username`        | string        | not null, indexed
-| `password_digest` | string        | not null
-| `session_token`   | string        | not null, indexed, unique
 | `biography`       | text          |
 | `image_url`       | string        |
+| `password_digest` | string        | not null
+| `session_token`   | string        | not null, indexed, unique
 | `created_at`      | datetime      | not null
 | `updated_at`      | datetime      | not null
 
-has_many :authored_stories
-has_many :authored_comments
-has_many :liked_stories
+- has_many :authored_stories
+- has_many :authored_comments
+- has_many :liked_stories
 (probs not necessary if we get the num_likes within the story detail, or maybe even store in my state: liked_by_current_user: true/false, to toggle likes more easily?)
-has_many :followers through: follows source: followers
-has_many :following through: follows source: following
+- has_many :followers through: follows source: followers
+- has_many :following through: follows source: following
 
-`stories`
+## `stories`
 
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
@@ -33,11 +33,11 @@ has_many :following through: follows source: following
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
-has_many :comments
-has_many :likes
-belongs_to :author
+- has_many :comments
+- has_many :likes
+- belongs_to :author
 
-`comments`
+## `comments`
 
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
@@ -48,10 +48,10 @@ belongs_to :author
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
-belongs_to :story
-belongs_to :author
+- belongs_to :story
+- belongs_to :author
 
-`likes`
+## `likes`
 
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
@@ -61,10 +61,10 @@ belongs_to :author
 | `created_at`  | datetime      | not null
 | `updated_at`  | datetime      | not null
 
-belongs_to :story
-belongs_to :author
+- belongs_to :story
+- belongs_to :author
 
-`follows`
+## `follows`
 
 | column name   | data type     | details  |
 | ------------- |---------------| ---------|
