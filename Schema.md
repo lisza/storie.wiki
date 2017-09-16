@@ -8,6 +8,19 @@ users
 - biography
 - image_url
 
+`users`
+
+| column name   | data type     | details  |
+| ------------- |---------------| -----|
+| `id`      | integer | not null, primary key |
+| `username`      | string      | not null, indexed   |
+| `password_digest` | string      | not null |
+| `session_token` | string | not null, indexed, unique |
+| `biography` | text |
+| `image_url` | string |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
 has_many :authored_stories
 has_many :authored_comments
 has_many :liked_stories
@@ -20,6 +33,18 @@ stories
 - body
 - author_id
 - image_url
+
+`stories`
+
+| column name   | data type     | details  |
+| ------------- |---------------| -----|
+| `id`      | integer | not null, primary key |
+| `title`      | string | not null |
+| `body`      | text | not null |
+| `author_id`      | string      | not null, indexed   |
+| `created_at` | datetime | not null
+| `updated_at` | datetime | not null
+
 
 has_many :comments
 has_many :likes
