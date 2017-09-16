@@ -6,7 +6,7 @@
             username: "lisza",
             biography: "A user names lisza, with sz.",
             img_url: "https://cdn-images-1.medium.com/fit/c/100/100/1*XPVrlIOjfwhtyBJDZILm6Q.png",
-            followers: [2, 4, 12, 34] (or num_followers?),
+            followers: [2, 4, 12, 34] //(or num_followers?),
             following: [2, 5, 23, 24, 80],
             followed_by_current_user: true/false
           },
@@ -16,7 +16,7 @@
             biography: "A start-up company valued at more than a billion
                         dollars. Or a mythical animal. Which do you prefer?",
             img_url: "http://content.invisioncic.com/Mnhlcanucks/profile/photo-thumb-40789.png",
-            followers: [1, 3, 14, 39] (or num_followers?),
+            followers: [1, 3, 14, 39] //(or num_followers?),
             following: [1, 5, 23, 40],
             followed_by_current_user: true/false
           }
@@ -28,7 +28,7 @@
             description: "A story about life, and me.",
             body: "... My first story here...",
             author_id: 1,
-            likers: [2, 5, 6, 7], (or num_likes rather?)
+            likers: [2, 5, 6, 7], //(or num_likes rather?)
             liked_by_current_user: true/false,
             comments: [40, 45, 51]
           },
@@ -38,7 +38,7 @@
             description: "A description of some story",
             body: "...Some story here...",
             author_id: 2,
-            likers: [1, 3, 21, 40], (or num_likes rather?),
+            likers: [1, 3, 21, 40], //(or num_likes rather?),
             liked_by_current_user: true/false,
             comments: [56, 80]
           }
@@ -66,4 +66,3 @@
           }
         }
       }
-    } }``
