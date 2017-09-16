@@ -16,7 +16,7 @@ Do I want an email for users?
 | `created_at`      | datetime      | not null
 | `updated_at`      | datetime      | not null
 
-- indexed on `[:username, :email, :sesssion_token]`
+- indexed on `[:username, :email, :session_token]`
 - has_many :authored_stories
 - has_many :authored_comments
 - has_many :liked_stories
