@@ -1,11 +1,11 @@
-# API Endpoints
+## API Endpoints
 
-## `users`
+### `users`
 - `GET /api/users/:id` `users#show` - Returns author profile, with a feed of that author's stories
 - `POST /api/users/` `users#create` - Sign up
 - `PATCH /api/users/:id` `users#update` - Edit profile
 
-## `stories`
+### `stories`
 - `GET /api/stories` `stories#index` - Returns a feed of all stories, or some filtered version thereof
 - `GET /api/stories/:id` `stories#show` - Returns a single story
 - `POST /api/stories` `stories#create` - Create a new story
@@ -14,19 +14,19 @@
 
 Question: What happened to our stories#new and users#new routes?
 
-## `comments`
+### `comments`
 - `POST /api/stories/:story_id/comments` `comments#create` - Post new comment
 - `DELETE /api/comments/:id` `comments#destroy` - Remove comment
 
 Note: We don't need `GET comments#index` and `POST comments#new` routes for comments, because both routes render the `stories#show` view via `views/api/stories/show.json.jbuilder`
 
-## `likes`
+### `likes`
 - `POST api/likes` `likes#create` - Like a story
 - `DELETE api/likes` `likes#destroy` - Unlike a story
 
 Note: Both actions render `views/api/stories/show.json.jbuilder` so we don't need `GET` methods for `likes#index` or `likes#show` 
 
-## `follows`
+### `follows`
 - `POST api/follows` `follows#create` - Follow author
 - `DELETE api/follows` `follows/destroy` - Unfollow author 
 
