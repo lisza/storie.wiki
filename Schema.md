@@ -1,70 +1,75 @@
-Database schema
+# Database schema
 
-users
-- username
-- email (?)
-- password_digest
-- session_token
-- biography
-- image_url
+Do I want an email for users?
 
 `users`
 
-| column name   | data type     | details  |
-| ------------- |---------------| -----|
-| `id`      | integer | not null, primary key |
-| `username`      | string      | not null, indexed   |
-| `password_digest` | string      | not null |
-| `session_token` | string | not null, indexed, unique |
-| `biography` | text |
-| `image_url` | string |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
+| column name       | data type     | details  |
+| ------------------|---------------| ---------|
+| `id`              | integer       | not null, primary key
+| `username`        | string        | not null, indexed
+| `password_digest` | string        | not null
+| `session_token`   | string        | not null, indexed, unique
+| `biography`       | text          |
+| `image_url`       | string        |
+| `created_at`      | datetime      | not null
+| `updated_at`      | datetime      | not null
 
 has_many :authored_stories
 has_many :authored_comments
 has_many :liked_stories
+(probs not necessary if we get the num_likes within the story detail, or maybe even store in my state: liked_by_current_user: true/false, to toggle likes more easily?)
 has_many :followers through: follows source: followers
 has_many :following through: follows source: following
-
-stories
-- title
-- description
-- body
-- author_id
-- image_url
 
 `stories`
 
 | column name   | data type     | details  |
-| ------------- |---------------| -----|
-| `id`      | integer | not null, primary key |
-| `title`      | string | not null |
-| `body`      | text | not null |
-| `author_id`      | string      | not null, indexed   |
-| `created_at` | datetime | not null
-| `updated_at` | datetime | not null
-
+| ------------- |---------------| ---------|
+| `id`          | integer       | not null, primary key
+| `title`       | string        | not null
+| `body`        | text          | not null
+| `author_id`   | integer       | not null, indexed
+| `created_at`  | datetime      | not null
+| `updated_at`  | datetime      | not null
 
 has_many :comments
 has_many :likes
 belongs_to :author
 
-comments
-- body
-- author_id
-- story_id
+`comments`
+
+| column name   | data type     | details  |
+| ------------- |---------------| ---------|
+| `id`          | integer       | not null, primary key
+| `body`        | text          | not null
+| `story_id`    | integer       | not null, indexed
+| `author_id`   | integer       | not null, indexed
+| `created_at`  | datetime      | not null
+| `updated_at`  | datetime      | not null
 
 belongs_to :story
 belongs_to :author
 
-likes
-- story_id
-- author_id
+`likes`
+
+| column name   | data type     | details  |
+| ------------- |---------------| ---------|
+| `id`          | integer       | not null, primary key
+| `story_id`    | integer       | not null, indexed
+| `author_id`   | integer       | not null, indexed
+| `created_at`  | datetime      | not null
+| `updated_at`  | datetime      | not null
 
 belongs_to :story
 belongs_to :author
 
-follows
-- following
-- followers
+`follows`
+
+| column name   | data type     | details  |
+| ------------- |---------------| ---------|
+| `id`          | integer       | not null, primary key
+| `follower_id` | integer       | not null, indexed
+| `following_id`| integer       | not null, indexed
+| `created_at`  | datetime      | not null
+| `updated_at`  | datetime      | not null
