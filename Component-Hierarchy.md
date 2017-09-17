@@ -1,1 +1,71 @@
-My storie's component hierarchy.
+### Storie's component hierarchy. Very first draft.
+
+## Top Level Components
+- `Root`
+  - `App`
+    - `NavBar`
+    - `MainContent`
+
+## NavBar
+  - `NavBar`
+    - Components:
+      - `SessionButtonsContainer` + `SessionButtons`
+        - state: `session: { currentUser }`
+      - `ProfilePic`
+        - state: `session: { currentUser[:img_url] }`
+
+## Stories
+  - `StoriesIndexContainer` + `StoriesIndex`
+    - Route: `/#/`
+    - State: `stories`
+    - Components:
+      - `StoriesIndexThumb`
+        - State: `stories`
+Note: This is assuming that for the homepage we will return all stories.
+How is it different if we want to filter for the UserProfile page?
+
+  - `StoryShowContainer` + `StoryShow`
+    - Route: `/#/stories/:storyId`
+    - State: `stories[:id]`, `users[:id]`
+      - (We want to display:
+        `stories[:id].title`,
+        `stories[:id].description`,
+        `stories[:id].body`,
+        `stories[:id].author_id.username`,
+        `stories[:id].author_id.img_url`,
+        `stories[:id].likers`, // probs change to 'likes' in state shape
+        `stories[:id].liked_by_current_user`)
+    - Components:
+
+      - `Edit...` Where does the edit story functionality come in?
+
+      - `CommentFormContainer` + `CommentForm`
+      - `CommentsContainer` + `Comments`
+        - State: `comments[:id]`
+        - Components:
+          - `CommentDetailContainer` + `CommentDetail`
+            - State: `comments[:id]`, `users[:id]`
+              - (We want to display:
+                `comments[:id].body`,
+                `comments[:id].created_at`,
+                `users[:author_id].username`,
+                `users[:author_id].img_url`)
+        
+  - `StoryFormContainer` + `StoryForm`
+    - Route: `/#/stories/new`
+    - State: `errors.storyForm` //Fix name in state shape
+
+## Users
+  - `UserProfile`
+    - Route: `/#/users/:userId`
+    - State: `users[:id]`, `stories[:id]`
+    - Components:
+      - `UserDetail` (incl follows stuff)
+      - `StoryIndex` - filtered by author_id, separate component or reusable?
+        - Components:
+          - `StoryIndexThumb` - Same as the other StoryDetail or different?
+
+## Session
+  - `SessionFormContainer` + `SessionForm`
+    - Route: `/#/login` and `/#/signup`
+    - State: `errors.login`
