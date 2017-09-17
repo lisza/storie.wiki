@@ -1,9 +1,9 @@
 Wireframes for storie.
 
 - Navbar with 'write story' link, profile photo thumbnail and conditional sign in/ sign out links
-- Sign up/sign in form (session form)
 - Main feed of all stories (stories index)
-    - Maybe show author thumbnail
+
+- Sign up/sign in form (session form)
 - Story (story show)
     - New comment form (comment form)
     - Comments (comments index)
