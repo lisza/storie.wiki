@@ -12,12 +12,12 @@
     - State: `errors.login`
 
 ## NavBar
-  - `NavBar`
+  - `NavBarContainer` + `Navbar`
     - Components:
       - `SessionButtonsContainer` + `SessionButtons`
-        - state: `session: { currentUser }`
+        - state: `session[:currentUser]`
       - `ProfilePic`
-        - state: `session: { currentUser[:img_url] }`
+        - state: `session[:currentUser].img_url`
 
 ## Stories
   - `StoriesIndexContainer` + `StoriesIndex`
@@ -68,7 +68,7 @@ How is it different if we want to filter for the UserProfile page?
     - Route: `/#/users/:userId`
     - State: `users[:id]`, `stories[:id]`
     - Components:
-      - `UserDetail` (incl follows stuff)
+      - `UserDetail` (incl follows stuff)(Separate component or write out directly in UserProfile?)
       - `StoryIndex` - filtered by author_id, separate component or reusable?
         - Components:
-          - `StoryIndexThumb` - Same as the other StoryDetail or different?
+          - `StoryIndexThumb` (map over stories pre-filtered by author_id, or include a user's authored stories in state.users?)
