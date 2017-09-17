@@ -43,7 +43,8 @@ How is it different if we want to filter for the UserProfile page?
         `stories[:id].likers`, // probs change to 'likes' in state shape
         `stories[:id].liked_by_current_user`)
     - Components:
-      - `Edit...` Where does the edit story functionality come in?
+      - `StoryEdit` Where exactly does the edit story functionality come in?
+        - Route: `/#/stories/[:id]/edit`
       - `CommentFormContainer` + `CommentForm`
         - `CurrentUserThumb` as a separate Component?
       - `CommentsContainer` + `Comments`
